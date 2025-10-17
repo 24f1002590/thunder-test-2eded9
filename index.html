@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LLM Deployed App</title>
+</head>
+<body>
+  <h1>LLM Deployment Demo</h1>
+  <div id="instructions">Brief: Testing ThunderClient</div>
+
+  <!-- Example: display image from ?url=... -->
+  <div>
+    <img id="target-img" alt="target" style="max-width: 400px;" />
+  </div>
+
+  <div id="solved">Solved: <span id="solved-text">[Not solved]</span></div>
+
+  <script>
+    function qs(param) {
+      const url = new URL(location.href);
+      return url.searchParams.get(param);
+    }
+    const u = qs('url');
+    if(u) {
+      document.getElementById('target-img').src = u;
+    } else {
+      // If sample attachment exists, load it
+      const samples = [];
+      if(samples.length>0) {
+        document.getElementById('target-img').src = samples[0];
+      }
+    }
+  </script>
+</body>
+</html>
